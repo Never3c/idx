@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Diabetesdagbok (Svenska)</title>
+<link rel="stylesheet" href="style.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+<header>
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13c-1.657 0-3-1.343-3-3 0-2.757 2.243-5 5-5 1.657 0 3 1.343 3 3" stroke="#0ea5a4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 14.5c0 2.485-2.015 4.5-4.5 4.5H8.5C6.015 19 4 16.985 4 14.5S6.015 10 8.5 10h8C18.985 10 21 12.015 21 14.5z" stroke="#0ea5a4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div>
+<h1>Diabetesdagbok</h1>
+<div class="small">Svensk mobilvänlig app för att logga blodsocker, insulin och kolhydrater</div>
+</div>
+</header>
+
+
+<div class="grid">
+<div>
+<div class="card">
+<form id="entryForm">
+<label for="when">Tid & datum</label>
+<input id="when" type="datetime-local" required />
+
+
+<label for="glucose">Blodglukos (mmol/L)</label>
+<input id="glucose" type="number" step="0.1" min="0" required />
+
+
+<label for="carbs">Kolhydrater (g)</label>
+<input id="carbs" type="number" step="1" min="0" />
+
+
+<label for="insulin">Insulin (E)</label>
+<input id="insulin" type="number" step="0.1" min="0" />
+
+
+<label for="note">Anteckning</label>
+<textarea id="note" rows="2" placeholder="Valfri kommentar..."></textarea>
+
+
+<div class="row">
+<button type="submit">Spara</button>
+<button type="button" class="ghost" id="clearAll">Rensa alla</button>
+</div>
+</form>
+</div>
+
+
+<div class="card top-gap">
+<strong>Snabbstatistik</strong>
+<div class="stats-grid">
+<div class="stat"><div class="small">Senaste</div><div id="lastVal" class="pill">-</div></div>
+<div class="stat"><div class="small">Genomsnitt (7d)</div><div id="avg7" class="pill">-</div></div>
+<div class="stat"><div class="small">Dagar registrerade</div><div id="days" class="pill">-</div></div>
+<div class="stat"><div class="small">Målvärde</div><div class="pill"><span id="targetRangeText">4.0 - 7.8</span></div></div>
+</div>
+
+
+<div class="target-row">
+<label class="small">Mål (min)</label>
+<input id="targetMin" type="number" step="0.1" value="4.0" />
+<label class="small">(max)</label>
+<input id="targetMax" type="number" step="0.1" value="7.8" />
+<button id="setTarget" class="ghost">Spara</button>
+</div>
+</div>
+
+
+<div class="card top-gap">
+<strong>Export / Import</strong>
+<div class="row top-gap">
+<button id="exportBtn">Exportera JSON</button>
+<button id="importBtn" class="ghost">Importera...</button>
+<input id="importFile" type="file" accept="application/json" hidden />
+</div>
+</div>
+</div>
+
+
+<div>
+<div class="card">
+<div class="row space-between">
+<strong>Blodsockerrapport</strong>
+<div class="controls">
+<button class="ghost" id="filterLast7">7 dagar</button>
+<button class="ghost" id="filterAll">Alla</button>
+</div>
+</html>
